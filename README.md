@@ -9,6 +9,7 @@ magenta perspective grid.
 Requires cc65, Python 3 and a built Veranda SDK. OtterVex is pinned as a
 Git submodule in `OtterVex/`; lookup tables are generated automatically
 under `build/ottervex-tables/`, without modifying the submodule.
+All application and OtterVex modules are assembled in W65C02 mode.
 
 ```sh
 git submodule update --init --recursive
@@ -21,7 +22,7 @@ For a new checkout, use
 `git clone --recurse-submodules https://github.com/jburks/veranda-boing.git`.
 Emulator validation and GIF recording use the pinned submodule.
 
-Output: `build/Veranda Boing.cvt`. Copy that file to `/VERANDA/APPS` on the SD card
+Output: `build/Boing.cvt`. Copy that file to `/VERANDA/APPS` on the SD card
 and open it from the desktop. Space pauses/resumes, R resets the motion,
 and Q or Escape quits. The **boing** menu offers the same actions.
 The app carries a 32x32 red-and-white checker sphere colour icon for the

@@ -31,7 +31,7 @@ def prepare() -> Path:
     shutil.copytree(
         WORKSPACE / "veranda/build/latest-package", PACKAGE, dirs_exist_ok=True
     )
-    shutil.copy2(BUILD / "Veranda Boing.cvt", PACKAGE / "VERANDA/APPS")
+    shutil.copy2(BUILD / "Boing.cvt", PACKAGE / "VERANDA/APPS")
     previous = PACKAGE / "DOCUMENTS/Veranda Boing.cvt"
     if previous.exists():
         previous.unlink()
