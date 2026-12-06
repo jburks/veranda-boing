@@ -1,0 +1,8 @@
+name = Veranda Boing
+class = VerandaBoing
+version = 1.0
+author = Veranda Boing
+description = OtterVeX's bouncing checker sphere. Space pauses, R resets, Q quits.
+mode = 320x240
+api = 7
+icon3 = build/icon.txt
