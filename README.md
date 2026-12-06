@@ -6,14 +6,20 @@ magenta perspective grid.
 
 ## Build
 
-Requires cc65, Python 3, a built Veranda SDK and the OtterVeX source checkout
-with its generated lookup tables (the existing `~/dev/OtterVeX/build`).
+Requires cc65, Python 3 and a built Veranda SDK. OtterVex is pinned as a
+Git submodule in `OtterVex/`; lookup tables are generated automatically
+under `build/ottervex-tables/`, without modifying the submodule.
 
 ```sh
+git submodule update --init --recursive
 make
 # Override checkout paths if necessary:
-make SDK=../veranda/build/sdk OTTERVEX=$HOME/dev/OtterVeX
+make SDK=../veranda/build/sdk OTTERVEX=/path/to/OtterVex
 ```
+
+For a new checkout, use
+`git clone --recurse-submodules https://github.com/jburks/veranda-boing.git`.
+Emulator validation and GIF recording use the pinned submodule.
 
 Output: `build/Veranda Boing.cvt`. Copy that file to `/VERANDA/APPS` on the SD card
 and open it from the desktop. Space pauses/resumes, R resets the motion,
@@ -30,7 +36,7 @@ Radius 28, the 64x64 4-bpp image, camera distance 200, perspective projection,
 yaw/pitch rotation, 8.8 horizontal motion, reflected wall overshoot, spin
 reversal and the 114-VSYNC parabolic bounce are retained.
 The asset generator imports the sphere routines and synchronized geometry
-constants from `OtterVeX/demos/asm/sphere.s`, adapting the palette selections
+constants from `OtterVex/demos/asm/sphere.s`, adapting the palette selections
 and indexed drawing boundary. The 260 indices retain upstream's north/south
 split (30/40 faces, 110/150 indices); each half is drawn one checker face at
 a time. Its grid is regenerated as deduplicated 8x8 tiles

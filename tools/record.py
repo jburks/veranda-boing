@@ -9,7 +9,7 @@ from datetime import timedelta
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-from validate import BUILD, PACKAGE, WORKSPACE, prepare
+from validate import APP, BUILD, PACKAGE, WORKSPACE, prepare
 
 RAW = BUILD / "boing-session-raw.gif"
 GIF = BUILD / "boing-session.gif"
@@ -119,7 +119,7 @@ async def main() -> None:
     # The native recorder writes 20ms delays for 16.8ms video frames.
     subprocess.run(
         [
-            "python3", str(WORKSPACE.parent / "OtterVeX/tools/retime_gif.py"),
+            "python3", str(APP / "OtterVex/tools/retime_gif.py"),
             str(RAW), str(GIF),
         ],
         check=True,

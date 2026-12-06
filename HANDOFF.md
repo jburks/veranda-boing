@@ -5,7 +5,7 @@ Prepared 2026-12-05. This is an implementation plan, not an implemented upgrade.
 ## Objective and scope
 
 Update the native Veranda app to the denser checker-sphere mesh and drop shadow
-from the local OtterVeX checkout. Preserve native controls, menus, task switching,
+from the pinned `OtterVex/` submodule. Preserve native controls, menus, task switching,
 the sphere icon, and installation under **Apps**, not Documents.
 
 **Ask before modifying anything outside `veranda-boing/`.** In particular, do not
@@ -21,7 +21,8 @@ treat the old passing results as evidence for the new mesh.
 ## Verified baseline and upstream changes
 
 Workspace: `/home/joe/dev/veranda-x16`.
-Upstream: `/home/joe/dev/OtterVeX`, HEAD `0a2e3e4` when reviewed.
+Upstream: `OtterVex/` (https://github.com/jburks/OtterVex.git),
+HEAD `0a2e3e4` when reviewed.
 Latest commit touching the sphere: `c1d7db8`; old port baseline: `ea07297`.
 Recheck the local source if HEAD has moved.
 

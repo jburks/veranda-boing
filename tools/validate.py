@@ -269,7 +269,7 @@ async def validate(session: ClientSession) -> None:
     await shadow_position()
 
     # Reuse the upstream sample angles, including the sphere's extreme reach.
-    upstream = WORKSPACE.parent / "OtterVeX"
+    upstream = APP / "OtterVex"
     reference = ast.parse((upstream / "tests/test_sprite_demos.py").read_text())
     samples = next(
         ast.literal_eval(node.value) for node in reference.body
